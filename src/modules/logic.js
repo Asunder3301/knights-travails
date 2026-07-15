@@ -10,11 +10,13 @@ function getPossibleMoves([x, y]) {
     [1, 2],
   ];
 
-  return directions.map(([dx, dy]) => [x + dx, y + dy]);
+  return getValidMoves(directions.map(([dx, dy]) => [x + dx, y + dy]));
 }
 
+const isInBounds = ([x, y]) => x >= 0 && x <= 7 && y >= 0 && y <= 7;
+
 function getValidMoves(arr) {
-  return arr.filter(([x, y]) => x >= 0 && x <= 7 && y >= 0 && y <= 7);
+  return arr.filter(isInBounds);
 }
 
 export { getPossibleMoves, getValidMoves };

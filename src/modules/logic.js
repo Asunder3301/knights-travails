@@ -1,17 +1,16 @@
-function getPossibleMoves(start) {
-  const [x, y] = start;
-  const possibleMoves = [];
+function getPossibleMoves([x, y]) {
+  const directions = [
+    [-1, 2],
+    [-2, 1],
+    [-2, -1],
+    [-1, -2],
+    [1, -2],
+    [2, -1],
+    [2, 1],
+    [1, 2],
+  ];
 
-  possibleMoves.push([x - 1, y + 2]);
-  possibleMoves.push([x - 2, y + 1]);
-  possibleMoves.push([x - 2, y - 1]);
-  possibleMoves.push([x - 1, y - 2]);
-  possibleMoves.push([x + 1, y - 2]);
-  possibleMoves.push([x + 2, y - 1]);
-  possibleMoves.push([x + 2, y + 1]);
-  possibleMoves.push([x + 1, y + 2]);
-
-  return possibleMoves;
+  return directions.map(([dx, dy]) => [x + dx, y + dy]);
 }
 
 export { getPossibleMoves };

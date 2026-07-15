@@ -1,7 +1,7 @@
 import { getPossibleMoves } from "../src/modules/logic.js";
 
-describe("Return all posible spaces after one move", () => {
-  test("In bounds moves", () => {
+describe("Return all posible valid/in-bound spaces after one move", () => {
+  test("Return 8 valid/in-bound spaces", () => {
     expect(getPossibleMoves([3, 3])).toEqual([
       [2, 5],
       [1, 4],
@@ -14,14 +14,8 @@ describe("Return all posible spaces after one move", () => {
     ]);
   });
 
-  test("In and out of bounds moves", () => {
+  test("Return 2 valid/in-bound spaces", () => {
     expect(getPossibleMoves([0, 0])).toEqual([
-      [-1, 2],
-      [-2, 1],
-      [-2, -1],
-      [-1, -2],
-      [1, -2],
-      [2, -1],
       [2, 1],
       [1, 2],
     ]);

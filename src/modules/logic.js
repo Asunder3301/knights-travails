@@ -13,4 +13,8 @@ function getPossibleMoves([x, y]) {
   return directions.map(([dx, dy]) => [x + dx, y + dy]);
 }
 
-export { getPossibleMoves };
+function getValidMoves(arr) {
+  return arr.filter(([x, y]) => x >= 0 && x <= 7 && y >= 0 && y <= 7);
+}
+
+export { getPossibleMoves, getValidMoves };
